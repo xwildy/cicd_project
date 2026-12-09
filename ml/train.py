@@ -4,8 +4,6 @@
 число тестов, тип раннера (0=docker, 1=k8s). Цель: длительность пайплайна, сек.
 Запуск из корня проекта: python ml/train.py
 """
-from pathlib import Path
-
 import joblib
 import matplotlib
 import numpy as np
@@ -16,8 +14,6 @@ from sklearn.model_selection import train_test_split
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
-
-ML_DIR = Path(__file__).resolve().parent
 
 RNG = np.random.default_rng(42)
 N = 1000
@@ -43,7 +39,6 @@ duration = np.clip(duration, 10, None)
 X = pd.DataFrame({"stages": stages, "jobs": jobs, "kloc": kloc,
                   "cache_hit": cache_hit, "tests": tests, "runner": runner})
 y = duration
-X.assign(duration=y).to_csv(ML_DIR / "dataset.csv", index=False)
 
 X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2, random_state=42)
 model = LinearRegression().fit(X_tr, y_tr)
@@ -57,7 +52,7 @@ for name, coef in zip(X.columns, model.coef_):
     print(f"  {name}: {coef:+.2f}")
 print(f"  intercept: {model.intercept_:+.2f}")
 
-joblib.dump(model, ML_DIR / "model.pkl")
+joblib.dump(model, "ml/model.pkl")
 
 # Визуализация: предсказано vs факт
 plt.figure(figsize=(6, 5))
@@ -68,5 +63,5 @@ plt.xlabel("Фактическая длительность, сек")
 plt.ylabel("Прогноз, сек")
 plt.title(f"Прогноз длительности пайплайна\nR²={r2:.3f}, MAE={mae:.1f} сек")
 plt.legend(); plt.tight_layout()
-plt.savefig(ML_DIR / "prediction.png", dpi=130)
-print("saved ml/model.pkl, ml/prediction.png, ml/dataset.csv")
+plt.savefig("ml/prediction.png", dpi=130)
+print("saved ml/model.pkl, ml/prediction.png")

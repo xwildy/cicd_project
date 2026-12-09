@@ -31,7 +31,7 @@ pytestmark = pytest.mark.skipif(not _docker_available(),
 
 @pytest.fixture(scope="module")
 def pg_client():
-    with PostgresContainer("postgres:16-alpine", driver="psycopg2") as pg:
+    with PostgresContainer("postgres:16-alpine") as pg:
         engine = create_engine(pg.get_connection_url())
         Base.metadata.create_all(bind=engine)
         TestingSession = sessionmaker(bind=engine, autoflush=False, autocommit=False)
