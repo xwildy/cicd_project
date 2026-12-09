@@ -10,7 +10,7 @@
 ```
 app/            FastAPI: database.py, models.py, schemas.py, main.py
 tests/          pytest: 10 модульных (test_api.py) + 2 интеграционных (testcontainers)
-ml/             train.py, model.pkl, prediction.png, dataset.csv
+ml/             train.py, model.pkl, prediction.png
 monitoring/     prometheus.yml, grafana_dashboard.json, provisioning Grafana
 Dockerfile, docker-compose.yml, .github/workflows/ci.yml
 ```
