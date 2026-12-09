@@ -1,0 +1,7 @@
+apiVersion: 1
+providers:
+  - name: cicd
+    folder: CI/CD
+    type: file
+    options:
+      path: /var/lib/grafana/dashboards
