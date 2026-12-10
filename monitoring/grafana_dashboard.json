@@ -79,7 +79,7 @@
     {
       "id": 3,
       "type": "stat",
-      "title": "Создано запусков (всего)",
+      "title": "Операции ядра Т1–Т3 (всего)",
       "datasource": {
         "type": "prometheus",
         "uid": "prometheus"
@@ -111,8 +111,26 @@
       "targets": [
         {
           "refId": "A",
+          "expr": "sum(app_config_validations_total) or vector(0)",
+          "legendFormat": "Т1: проверки конфигурации",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
+        },
+        {
+          "refId": "B",
           "expr": "app_runs_created_total",
-          "legendFormat": "runs",
+          "legendFormat": "Т2: запуски",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
+        },
+        {
+          "refId": "C",
+          "expr": "sum(app_deployments_total) or vector(0)",
+          "legendFormat": "Т3: развёртывания и откаты",
           "datasource": {
             "type": "prometheus",
             "uid": "prometheus"
