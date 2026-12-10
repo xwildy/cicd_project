@@ -37,8 +37,12 @@ DEPLOYMENTS = Counter("app_deployments_total", "Развёртывания и о
 async def metrics_middleware(request, call_next):
     start = time.time()
     response = await call_next(request)
-    LATENCY.labels(request.url.path).observe(time.time() - start)
-    REQUESTS.labels(request.method, request.url.path, response.status_code).inc()
+    # шаблон маршрута (/runs/{run_id}), а не сырой путь (/runs/17):
+    # иначе каждая запись порождает новую серию метрик (рост кардинальности)
+    route = request.scope.get("route")
+    endpoint = getattr(route, "path", request.url.path)
+    LATENCY.labels(endpoint).observe(time.time() - start)
+    REQUESTS.labels(request.method, endpoint, response.status_code).inc()
     return response
 
 

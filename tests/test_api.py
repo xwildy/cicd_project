@@ -101,7 +101,10 @@ def test_t3_double_rollback_and_bad_environment(client):
 # ---------- служебные маршруты ----------
 def test_health_metrics_and_predict(client):
     assert client.get("/health").json() == {"status": "ok"}
-    assert "app_requests_total" in client.get("/metrics").text
+    client.get("/runs/12345")
+    body = client.get("/metrics").text
+    assert "app_requests_total" in body
+    assert 'endpoint="/runs/{run_id}"' in body          # шаблон, а не /runs/12345
     resp = client.post("/predict", json={"stages": 5, "jobs": 12, "kloc": 8,
                                          "cache_hit": 0.6, "tests": 200})
     assert resp.status_code == 200
